@@ -58,11 +58,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(
     subscribeToTheme,
     resolveTheme,
-    () => "dark",
+    (): ThemeMode => "dark",
   );
 
   const mounted = useSyncExternalStore(
-    () => () => {},
+    () => () => { },
     () => true,
     () => false,
   );

@@ -48,12 +48,12 @@ export default function ComplaintDetailPage() {
 
   const { id } = useParams();
   const { user } = useAuth();
-  
+
   const [complaint, setComplaint] = useState<ComplaintRecord | null>(null);
   const [responses, setResponses] = useState<ComplaintResponse[]>([]);
   const [staffList, setStaffList] = useState<StaffMember[]>([]);
   const [loading, setLoading] = useState(true);
-  
+
   // Forms state
   const [replyMessage, setReplyMessage] = useState("");
   const [statusUpdate, setStatusUpdate] = useState("");
@@ -174,7 +174,13 @@ export default function ComplaintDetailPage() {
                   </div>
                   <CardTitle className="text-2xl mt-2">{complaint.title}</CardTitle>
                   <CardDescription className="mt-1">
-                    Submitted on {new Date(complaint.date_filed || complaint.created_at).toLocaleString()}
+                    Submitted on {
+                      complaint.date_filed || complaint.created_at
+                        ? new Date(
+                          complaint.date_filed || complaint.created_at!
+                        ).toLocaleDateString()
+                        : "Date unavailable"
+                    }
                   </CardDescription>
                 </div>
               </div>
@@ -204,7 +210,9 @@ export default function ComplaintDetailPage() {
                           {resp.staff_id ? 'Staff/Admin' : 'Student'}
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          {new Date(resp.date_responded || resp.created_at).toLocaleString()}
+                          {resp.date_responded || resp.created_at
+                            ? new Date(resp.date_responded || resp.created_at!).toLocaleString()
+                            : "Date unavailable"}
                         </span>
                       </div>
                       <p className="text-sm whitespace-pre-wrap text-foreground">{resp.message}</p>
@@ -215,7 +223,7 @@ export default function ComplaintDetailPage() {
 
               {!isResolved && (
                 <div className="mt-4 flex gap-2 border-t border-border pt-4">
-                  <Textarea 
+                  <Textarea
                     placeholder="Type a response..."
                     value={replyMessage}
                     onChange={(e) => setReplyMessage(e.target.value)}
@@ -241,7 +249,7 @@ export default function ComplaintDetailPage() {
                 <form onSubmit={handleFeedback} className="space-y-4">
                   <div className="space-y-2">
                     <Label>Rating (1-5)</Label>
-                    <select 
+                    <select
                       className={themedSelectClass}
                       value={feedbackRating}
                       onChange={(e) => setFeedbackRating(e.target.value)}
@@ -253,8 +261,8 @@ export default function ComplaintDetailPage() {
                   </div>
                   <div className="space-y-2">
                     <Label>Feedback Message</Label>
-                    <Textarea 
-                      placeholder="Share your experience..." 
+                    <Textarea
+                      placeholder="Share your experience..."
                       value={feedbackMessage}
                       onChange={(e) => setFeedbackMessage(e.target.value)}
                       required
@@ -307,7 +315,7 @@ export default function ComplaintDetailPage() {
                 <div className="space-y-3">
                   <Label>Update Status</Label>
                   <div className="flex gap-2">
-                    <select 
+                    <select
                       className={themedSelectClass}
                       value={statusUpdate}
                       onChange={(e) => setStatusUpdate(e.target.value)}
@@ -327,7 +335,7 @@ export default function ComplaintDetailPage() {
                   <div className="space-y-3 border-t border-border pt-4">
                     <Label>Assign Staff</Label>
                     <div className="flex gap-2">
-                      <select 
+                      <select
                         className={themedSelectClass}
                         value={assignStaffId}
                         onChange={(e) => setAssignStaffId(e.target.value)}
